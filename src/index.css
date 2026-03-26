@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-primary: #000666;
+  --color-primary-container: #1a237e;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #8690ee;
+
+  --color-secondary: #585c80;
+  --color-secondary-container: #d2d4ff;
+  --color-on-secondary-container: #575b7f;
+  --color-secondary-fixed: #e0e0ff;
+  --color-secondary-fixed-dim: #c1c3ed;
+
+  --color-tertiary: #380b00;
+  --color-tertiary-container: #5c1800;
+  --color-on-tertiary-container: #e17c5a;
+  --color-tertiary-fixed: #ffdbd0;
+  --color-tertiary-fixed-dim: #ffb59d;
+
+  --color-surface: #f9f9f9;
+  --color-surface-dim: #dadada;
+  --color-surface-bright: #f9f9f9;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f3f3;
+  --color-surface-container: #eeeeee;
+  --color-surface-container-high: #e8e8e8;
+  --color-surface-container-highest: #e2e2e2;
+
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #454652;
+  --color-outline: #767683;
+  --color-outline-variant: #c6c5d4;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-header {
+    @apply bg-surface-container-lowest/80 backdrop-blur-xl sticky top-0 z-50;
+  }
+
+  .academic-gradient {
+    @apply bg-gradient-to-br from-primary to-primary-container;
+  }
+
+  .tonal-card {
+    @apply bg-surface-container-lowest rounded-2xl transition-all;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-container-low border-b-2 border-outline-variant/20 focus:border-primary focus:bg-surface-container-lowest focus:ring-0 transition-all outline-none py-3 px-4;
+  }
+}
